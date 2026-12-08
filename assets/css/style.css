@@ -2399,9 +2399,17 @@ video {
   --tw-text-opacity: 1;
   color: rgb(36 161 222 / var(--tw-text-opacity, 1));
 }
+.hover\:text-\[\#25D366\]:hover {
+  --tw-text-opacity: 1;
+  color: rgb(37 211 102 / var(--tw-text-opacity, 1));
+}
 .hover\:text-\[\#5865F2\]:hover {
   --tw-text-opacity: 1;
   color: rgb(88 101 242 / var(--tw-text-opacity, 1));
+}
+.hover\:text-\[\#E4405F\]:hover {
+  --tw-text-opacity: 1;
+  color: rgb(228 64 95 / var(--tw-text-opacity, 1));
 }
 .hover\:text-ember-primary:hover {
   --tw-text-opacity: 1;
