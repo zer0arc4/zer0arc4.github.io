@@ -8,7 +8,7 @@ difficulty: "medium"
 os: "Linux"
 status: "active"
 featured: true
-featured_image: "/images/writeups/hackmyvm/MadLabs.jpg"
+featured_image: "/images/writeups/hackmyvm/MadLabs.png"
 tags: ["linux", "web-enumeration", "gobuster", "file-upload", "upload-bypass", "phtml", "php", "rce", "path-hijacking", "scheduled-task", "unix-socket", "command-injection", "socat", "ssh", "ssh-private-key", "john-the-ripper", "password-cracking", "root", "privilege-escalation"]
 skills: ["nmap", "gobuster", "web-enumeration", "burp-suite", "http-request-manipulation", "file-upload", "phtml", "php", "rce", "netcat", "penelope", "reverse-shell", "linux-enumeration", "path-hijacking", "bash-scripting", "unix-sockets", "python", "os-command-injection", "socat", "ssh", "ssh2john", "john-the-ripper", "rockyou", "password-cracking", "privilege-escalation"]
 comments: false
@@ -17,7 +17,7 @@ draft: false
 
 ## Overview
 
-<img width="842" height="438" alt="MadLabs" src="/images/writeups/hackmyvm/MadLabs.jpg" />
+<img width="842" height="438" alt="MadLabs" src="/images/writeups/hackmyvm/MadLabs.png" />
 
 MadLabs is a medium HackMyVM machine that focuses on insecure file upload validation, Remote Code Execution, PATH hijacking, Unix domain socket command injection, and SSH private key passphrase cracking.
 

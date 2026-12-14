@@ -8,7 +8,7 @@ difficulty: "easy"
 os: "Linux"
 status: "active"
 featured: true
-featured_image: "/images/writeups/hackmyvm/BlindSpot.png"
+featured_image: "/images/writeups/hackmyvm/Blindspot.png"
 tags: ["linux", "web-enumeration", "unicode-steganography", "zero-width-characters", "information-disclosure", "hidden-data", "binary-extraction", "credential-disclosure", "suid", "gnu-ed", "file-modification", "etc-passwd", "openssl", "root", "privilege-escalation"]
 skills: ["nmap", "gobuster", "curl", "xxd", "unicode-analysis", "python", "binary-data-extraction", "binary-to-text", "credential-enumeration", "ssh", "linux-enumeration", "suid-enumeration", "gnu-ed", "openssl", "password-hashing", "etc-passwd", "privilege-escalation"]
 comments: false
@@ -17,7 +17,7 @@ draft: false
 
 ## Overview
 
-<img width="680" height="429" alt="BlindSpot" src="/images/writeups/hackmyvm/Blindspot.png" />
+<img width="842" height="438" alt="BlindSpot" src="/images/writeups/hackmyvm/Blindspot.png" />
 
 BlindSpot is an easy HackMyVM machine that focuses on Unicode steganography, hidden information extraction, credential disclosure, SUID enumeration, and Linux privilege escalation.
 
