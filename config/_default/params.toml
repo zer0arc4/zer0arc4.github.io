@@ -1,28 +1,34 @@
 # zer0arc4 Theme Parameters
 
-description = 'Documenting my journey through cybersecurity, penetration testing, CTFs, research, and tool development.'
+description = 'Cybersecurity portfolio of zer0arc4 documenting penetration testing, CTF writeups, vulnerability research, and security tool development.'
 author = 'zer0arc4'
-tagline = 'Documenting my journey through cybersecurity, penetration testing, CTFs, research, and tool development.'
+tagline = 'Documenting offensive security practice through CTF writeups, lab machines, vulnerability research, and security tooling.'
 
 # Branding
 [brand]
   name = 'zer0arc4'
-  title = 'Cybersecurity Student | Penetration Testing & Red Teaming Enthusiast'
+  title = 'Cybersecurity Student | Penetration Testing & Red Teaming'
   logo = '/images/logo.svg'
 
 # Social
 [social]
   github = 'https://github.com/zer0arc4'
   linkedin = 'https://linkedin.com/in/alakati-rithesh-chandra'
+  discord = 'https://discord.com/users/1376897339662270515'
+  discord_username = 'zer0arc4'
   email = 'iamzer0arc4@gmail.com'
 
-# Analytics — Plausible (privacy-friendly)
+# Contact Form (FormSubmit AJAX endpoint; configurable to Formspree/Web3Forms)
+[contact]
+  form_endpoint = 'https://formsubmit.co/ajax/iamzer0arc4@gmail.com'
+
+# Analytics - Plausible (privacy-friendly)
 [analytics]
   enabled = true
   provider = 'plausible'
   domain = 'zer0arc4.github.io'
 
-# Comments — Giscus
+# Comments - Giscus
 [comments]
   enabled = true
   provider = 'giscus'
@@ -37,7 +43,7 @@ tagline = 'Documenting my journey through cybersecurity, penetration testing, CT
   writeups_default = false
   notes_default = true
 
-# Search — Pagefind
+# Search - Pagefind
 [search]
   enabled = true
   provider = 'pagefind'
@@ -50,9 +56,8 @@ tagline = 'Documenting my journey through cybersecurity, penetration testing, CT
 
 # Features
 [features]
-  terminal = false
+  terminal = true
   stats = true
-  skills_matrix = false
   timeline = true
   reading_time = true
   related_posts = true
@@ -71,13 +76,13 @@ tagline = 'Documenting my journey through cybersecurity, penetration testing, CT
     'contact_cta',
   ]
 
-# Difficulty colors
+# Difficulty colors (original ember palette, no purple)
 [difficulty]
   low = 'hsl(212, 71%, 45%)'
   easy = '#22C55E'
   medium = '#FF8C00'
   hard = '#EF4444'
-  insane = '#A855F7'
+  insane = '#FF3D00'
   beginner = '#22C55E'
   intermediate = '#FF8C00'
   advanced = '#EF4444'

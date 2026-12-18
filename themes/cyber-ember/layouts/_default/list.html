@@ -1,10 +1,19 @@
 {{ define "main" }}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+{{- $pageBg := "" -}}
+{{- if eq .Section "projects" -}}
+  {{- $pageBg = "page-bg-projects" -}}
+{{- else if eq .Section "notes" -}}
+  {{- $pageBg = "page-bg-notes" -}}
+{{- else if eq .Section "writeups" -}}
+  {{- $pageBg = "page-bg-writeups" -}}
+{{- end -}}
+<div class="{{ with $pageBg }}{{ . }} {{ end }}flex-1">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
   {{ partial "section-header.html" . }}
 
   {{ $pages := .Pages }}
   {{ if eq .Section "writeups" }}
-    {{ $pages = .RegularPages }}
+    {{ $pages = .RegularPagesRecursive }}
   {{ end }}
 
   {{ if gt (len $pages) 0 }}
@@ -20,7 +29,10 @@
     {{ end }}
   </div>
   {{ else }}
-  <p class="text-text-muted">No content published yet. Check back soon.</p>
+  <div class="geo-frame p-6">
+    <p class="text-text-muted font-mono text-sm">No entries published in this section yet.</p>
+  </div>
   {{ end }}
+</div>
 </div>
 {{ end }}

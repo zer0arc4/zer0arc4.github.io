@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+  {{ partial "breadcrumbs.html" . }}
+
+  <header class="geo-frame geo-corners p-6 sm:p-8 mb-10">
+    <p class="section-eyebrow"><span class="w-3 h-px bg-ember-primary inline-block" aria-hidden="true"></span>Legal Documentation</p>
+    <h1 class="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight mb-3">{{ .Title }}</h1>
+    {{ with .Description }}
+    <p class="text-text-secondary text-base mb-4">{{ . }}</p>
+    {{ end }}
+    {{ with .Params.last_updated }}
+    <p class="font-mono text-xs text-text-muted uppercase tracking-wider">Last Updated: {{ . }}</p>
+    {{ end }}
+  </header>
+
+  <div class="prose-ember md-viewer">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

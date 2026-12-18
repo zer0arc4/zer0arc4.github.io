@@ -1,0 +1,7 @@
+{{- $level := .Level -}}
+<h{{ $level }} id="{{ .Anchor | safeURL }}" class="md-heading md-heading-{{ $level }}">
+  <span class="md-heading-text">{{ .Text }}</span>
+  {{- if ge $level 2 -}}
+  <a class="md-heading-anchor" href="#{{ .Anchor | safeURL }}" aria-label="Jump to section {{ .PlainText }}" data-pagefind-ignore>#</a>
+  {{- end -}}
+</h{{ $level }}>

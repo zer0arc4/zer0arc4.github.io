@@ -35,8 +35,8 @@
     "email": {{ hugo.Data.site.email | jsonify }},
     "image": {{ (.Site.Params.brand.logo | default "/images/logo.svg") | absURL | jsonify }},
     "sameAs": [
-      {{ .Site.Params.social.github | jsonify }},
-      {{ .Site.Params.social.linkedin | jsonify }}
+      {{ .Site.Params.social.github | jsonify }}{{ with .Site.Params.social.linkedin }},
+      {{ . | jsonify }}{{ end }}
     ]
   }
 }
@@ -70,7 +70,7 @@
   "programmingLanguage": {{ .Params.technologies | default slice | jsonify }}
 }
 </script>
-{{- else if and .File (hasPrefix .File.Dir "writeups/") .IsPage -}}
+{{- else if and (or (eq .Section "writeups") (and .File (hasPrefix (replace .File.Dir "\\" "/") "writeups/"))) .IsPage -}}
 {{ partial "schema/article.html" . }}
 {{- else if and (eq .Section "notes") .IsPage -}}
 <script type="application/ld+json">

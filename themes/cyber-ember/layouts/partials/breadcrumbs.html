@@ -1,21 +1,21 @@
 {{- if not .IsHome -}}
-<nav aria-label="Breadcrumb" class="mb-6">
-  <ol class="flex flex-wrap items-center gap-2 text-sm text-text-muted">
+<nav aria-label="Breadcrumb" class="mb-5">
+  <ol class="flex flex-wrap items-center gap-2 text-xs font-mono text-text-muted uppercase tracking-wider">
     <li>
       <a href="{{ "/" | relURL }}" class="hover:text-ember-primary transition-colors">Home</a>
     </li>
     {{- range .Ancestors.Reverse -}}
     {{- if not .IsHome -}}
     <li class="flex items-center gap-2">
-      <span>/</span>
+      <span aria-hidden="true">/</span>
       <a href="{{ .RelPermalink }}" class="hover:text-ember-primary transition-colors">{{ .Title }}</a>
     </li>
     {{- end -}}
     {{- end -}}
     {{- if .Title -}}
     <li class="flex items-center gap-2">
-      <span>/</span>
-      <span class="text-text-primary">{{ .Title }}</span>
+      <span aria-hidden="true">/</span>
+      <span class="text-ember-soft">{{ .Title }}</span>
     </li>
     {{- end -}}
   </ol>

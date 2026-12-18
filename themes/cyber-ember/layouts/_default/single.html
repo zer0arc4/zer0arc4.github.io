@@ -1,22 +1,30 @@
 {{ define "main" }}
-<article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" data-pagefind-body>
-  <div class="grid grid-cols-1 xl:grid-cols-[1fr_250px] gap-8">
-    <div class="max-w-4xl">
-      {{ partial "breadcrumbs.html" . }}
+{{- $pageBg := "" -}}
+{{- if eq .Section "notes" -}}
+  {{- $pageBg = "page-bg-notes" -}}
+{{- end -}}
+{{- $pfSection := cond (eq .Section "notes") "Notes" (.Section | title | default "Article") -}}
+<div class="{{ with $pageBg }}{{ . }} {{ end }}flex-1">
+<article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" data-pagefind-body data-pagefind-filter="section:{{ $pfSection }}">
+  <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_270px] gap-8 xl:gap-10">
+    <div class="min-w-0 max-w-4xl">
+      <div data-pagefind-ignore>{{ partial "breadcrumbs.html" . }}</div>
 
-      <header class="mb-8">
-        <h1 class="text-4xl font-bold text-text-primary mb-4">{{ .Title }}</h1>
-        <div class="flex flex-wrap items-center gap-4 text-sm text-text-muted">
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      <header class="geo-frame geo-corners p-6 sm:p-8 mb-8">
+        <h1 class="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight mb-4" data-pagefind-meta="title">{{ .Title }}</h1>
+        <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-text-muted"{{ with .Params.topic }} data-pagefind-filter="topic:{{ . | lower }}" data-pagefind-meta="topic:{{ . }}"{{ end }}>
+          <time datetime="{{ .Date.Format "2006-01-02" }}" data-pagefind-meta="date">{{ .Date.Format "2006-01-02" }}</time>
+          <span>|</span>
           <span>{{ .ReadingTime }} min read</span>
           {{ with .Params.categories }}
+          <span>|</span>
           <span class="badge badge-platform">{{ index . 0 }}</span>
           {{ end }}
         </div>
         {{ with .Params.tags }}
-        <div class="flex flex-wrap gap-2 mt-4">
+        <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-ember-border-subtle">
           {{ range . }}
-          <a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="badge bg-ember-bg-secondary text-text-muted hover:text-ember-primary transition-colors">#{{ . }}</a>
+          <a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="badge badge-neutral hover:text-ember-primary hover:border-ember-primary transition-colors">#{{ . }}</a>
           {{ end }}
         </div>
         {{ end }}
@@ -24,27 +32,24 @@
 
       {{ partial "toc-mobile.html" . }}
 
-      <div class="prose-ember">
+      <div class="prose-ember md-viewer">
         {{ .Content }}
       </div>
 
-      
-
-      {{ if .Site.Params.features.author_box }}
-        {{ partial "author-box.html" . }}
-      {{ end }}
-      
-      {{ partial "share-section.html" . }}
-
-      {{ if .Site.Params.features.related_posts }}
-        {{ partial "related-posts.html" . }}
-      {{ end }}
-
-      {{ partial "giscus.html" . }}
+      <div data-pagefind-ignore>
+        {{ if .Site.Params.features.author_box }}
+          {{ partial "author-box.html" . }}
+        {{ end }}
+        {{ partial "share-section.html" . }}
+        {{ if .Site.Params.features.related_posts }}
+          {{ partial "related-posts.html" . }}
+        {{ end }}
+        {{ partial "giscus.html" . }}
+      </div>
     </div>
 
     {{ partial "toc.html" . }}
-    
   </div>
 </article>
+</div>
 {{ end }}

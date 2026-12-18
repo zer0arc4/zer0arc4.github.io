@@ -1,7 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
   <rect width="1200" height="630" fill="#0B0F19"/>
-  <rect x="60" y="60" width="1080" height="510" rx="16" stroke="#374151" stroke-width="2" fill="#111827"/>
-  <text x="600" y="300" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="72" font-weight="bold">zer0arc4</text>
-  <text x="600" y="370" text-anchor="middle" fill="#FF6B00" font-family="sans-serif" font-size="24">Cybersecurity Portfolio</text>
-  <text x="600" y="420" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="18">zer0arc4.github.io</text>
+  <g stroke="#1F2937" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="960" y1="0" x2="960" y2="630"/>
+  </g>
+  <rect x="64" y="64" width="1072" height="502" fill="#111827" stroke="#374151" stroke-width="2"/>
+  <path d="M64 104V64H104M1096 64H1136V104M64 526V566H104M1096 566H1136V526" stroke="#FF6B00" stroke-width="4"/>
+  <rect x="112" y="132" width="14" height="14" fill="#FF6B00"/>
+  <text x="144" y="145" fill="#FF8C00" font-family="monospace" font-size="20" letter-spacing="4">OFFENSIVE SECURITY / PENETRATION TESTING / TOOLING</text>
+  <text x="112" y="290" fill="#FFFFFF" font-family="sans-serif" font-size="88" font-weight="700" letter-spacing="-2">zer0arc4</text>
+  <text x="112" y="352" fill="#CBD5E1" font-family="sans-serif" font-size="28">Cybersecurity Portfolio, CTF Writeups &amp; Security Tooling</text>
+  <line x1="112" y1="416" x2="1088" y2="416" stroke="#374151" stroke-width="1.5"/>
+  <text x="112" y="472" fill="#94A3B8" font-family="monospace" font-size="22">zer0arc4.github.io</text>
+  <text x="1088" y="472" text-anchor="end" fill="#FF6B00" font-family="monospace" font-size="22">zer0arc4</text>
 </svg>

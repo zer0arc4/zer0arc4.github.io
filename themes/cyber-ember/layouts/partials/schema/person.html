@@ -9,8 +9,8 @@
   "email": {{ hugo.Data.site.email | jsonify }},
   "image": {{ (.Site.Params.brand.logo | default "/images/logo.svg") | absURL | jsonify }},
   "sameAs": [
-    {{ .Site.Params.social.github | jsonify }},
-    {{ .Site.Params.social.linkedin | jsonify }}
+    {{ .Site.Params.social.github | jsonify }}{{ with .Site.Params.social.linkedin }},
+    {{ . | jsonify }}{{ end }}
   ],
   "knowsAbout": ["Cybersecurity", "Penetration Testing", "Red Teaming", "CTF"]
 }

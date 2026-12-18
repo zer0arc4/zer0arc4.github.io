@@ -1,20 +1,18 @@
 {{- if and .TableOfContents (gt (len .TableOfContents) 32) -}}
-
-<aside class="toc-sidebar hidden xl:block sticky top-24 max-h-[calc(100vh-var(--header-offset)-2rem)] overflow-y-auto" data-toc-sidebar aria-label="Table of contents">
-
-  <nav class="toc-panel">
-
-    <h2 class="toc-heading">Table of Contents</h2>
-
-    <div class="toc-content">
-
-      {{ .TableOfContents }}
-
+<aside class="toc-sidebar hidden lg:block sticky top-24" data-toc-sidebar aria-label="Table of contents">
+  <nav class="toc-panel geo-corners">
+    <div class="toc-progress-track" aria-hidden="true">
+      <div class="toc-progress-bar" data-toc-progress></div>
     </div>
-
+    <div class="toc-header">
+      <h2 class="toc-heading">On This Page</h2>
+      <span class="toc-counter" data-toc-counter></span>
+    </div>
+    <div class="toc-scroll">
+      <div class="toc-content">
+        {{ .TableOfContents }}
+      </div>
+    </div>
   </nav>
-
 </aside>
-
 {{- end -}}
-

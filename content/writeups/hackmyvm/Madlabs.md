@@ -4,7 +4,7 @@ date: 2026-12-12T22:25:30+05:30
 description: "HackMyVM MadLabs writeup covering insecure file upload, PATH hijacking, Unix socket command injection, and SSH private key passphrase cracking."
 summary: "Bypassed frontend file upload validation to obtain a www-data shell, exploited PATH hijacking to access igor, abused command injection in a Unix socket service to become frankenstein, and cracked the passphrase protecting the root SSH private key."
 platform: "hackmyvm"
-difficulty: "medium"
+difficulty: "easy"
 os: "Linux"
 status: "active"
 featured: true

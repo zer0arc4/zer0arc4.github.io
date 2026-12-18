@@ -1,33 +1,48 @@
 {{ define "main" }}
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="page-bg-activity flex-1">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
   {{ partial "section-header.html" . }}
 
   {{ partial "build-activities.html" . }}
   {{ $allActivities := .Scratch.Get "activities" }}
 
   {{- if gt (len $allActivities) 0 -}}
-  <div class="relative">
-    <div class="timeline-line"></div>
-    <div class="space-y-6">
+  <div class="mb-6 font-mono text-xs uppercase tracking-wider text-text-muted">
+    Showing all {{ len $allActivities }} records (newest first)
+  </div>
+  <div class="relative w-full">
+    <div class="timeline-line" aria-hidden="true"></div>
+    <div class="space-y-4">
       {{ range $allActivities }}
-      <div class="relative pl-12">
-        <div class="timeline-dot top-1"></div>
-        <a href="{{ .url }}" class="ember-card p-5 block group">
-          <div class="flex items-center gap-3 mb-2">
-            <span class="badge badge-platform">{{ .type }}</span>
-            <time class="text-text-muted text-sm font-mono" datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "January 2, 2006" }}</time>
+      <div class="relative pl-10">
+        <div class="timeline-dot top-6" aria-hidden="true"></div>
+        <a href="{{ .url }}" class="ember-card p-5 sm:px-6 sm:py-5 block group">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="badge badge-platform">{{ .type }}</span>
+                {{ with .platform }}<span class="badge badge-neutral">{{ . }}</span>{{ end }}
+                {{ with .difficulty }}<span class="badge badge-{{ . }}">{{ . }}</span>{{ end }}
+                <time class="text-text-muted text-xs font-mono md:hidden" datetime="{{ .date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .date.Format "2006-01-02" }}</time>
+              </div>
+              <h3 class="text-text-primary font-semibold text-base sm:text-lg group-hover:text-ember-primary transition-colors">{{ .title }}</h3>
+              {{ with .summary }}
+              <p class="text-text-muted text-sm mt-1.5 max-w-4xl">{{ . }}</p>
+              {{ end }}
+            </div>
+            <div class="hidden md:flex items-center gap-4 shrink-0 font-mono text-xs text-text-muted">
+              <time datetime="{{ .date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .date.Format "2006-01-02" }}</time>
+              <span class="text-ember-primary group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
+            </div>
           </div>
-          <h3 class="text-text-primary font-semibold text-lg group-hover:text-ember-primary transition-colors">{{ .title }}</h3>
-          {{ with .summary }}
-          <p class="text-text-muted text-sm mt-2">{{ . }}</p>
-          {{ end }}
         </a>
       </div>
       {{ end }}
     </div>
   </div>
   {{- else -}}
-  <p class="text-text-muted">No activity published yet.</p>
+  <p class="text-text-muted font-mono text-sm">No activity published yet.</p>
   {{- end -}}
+</div>
 </div>
 {{ end }}

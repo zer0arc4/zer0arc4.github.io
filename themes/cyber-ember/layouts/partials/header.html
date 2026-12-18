@@ -1,57 +1,99 @@
-<header id="site-header" class="sticky top-0 z-40 transition-all duration-300 border-b border-transparent">
-  <div class="header-backdrop bg-ember-bg/80 backdrop-blur-xl">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
-      <div class="flex items-center justify-between h-16">
-        <a href="{{ "/" | relURL }}" class="flex items-center gap-2 group">
-          <img
-            src="{{ .Site.Params.brand.logo | default "/images/logo.svg" }}"
-            alt="{{ .Site.Params.brand.name }}"
-            class="w-8 h-8 rounded-lg object-cover group-hover:shadow-glow transition-shadow"
-            width="32"
-            height="32"
-          >
-          <span class="hidden sm:block font-semibold text-text-primary text-sm">{{ .Site.Params.brand.name }}</span>
-        </a>
+<header id="site-header" class="sticky top-0 z-40 border-b border-ember-border bg-ember-bg/95 transition-colors duration-150">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+    <div class="flex items-center justify-between h-16">
+      <a href="{{ "/" | relURL }}" class="flex items-center gap-2.5 group shrink-0" aria-label="{{ .Site.Params.brand.name }} Home">
+        <img
+          src="{{ .Site.Params.brand.logo | default "/images/logo.svg" }}"
+          alt="{{ .Site.Params.brand.name }}"
+          class="w-8 h-8 object-contain"
+          width="32"
+          height="32"
+        >
+        <span class="font-mono font-semibold text-text-primary text-sm tracking-wider group-hover:text-ember-primary transition-colors">
+          {{ .Site.Params.brand.name }}
+        </span>
+      </a>
 
-        <div class="hidden lg:flex items-center gap-6">
-          {{ range .Site.Menus.main }}
-          <a href="{{ .URL }}" class="nav-link {{ if $.IsMenuCurrent "main" . }}nav-link-active{{ end }}">
+      <div class="hidden lg:flex items-center gap-6">
+        {{- $currentURL := .RelPermalink -}}
+        {{- range .Site.Menus.main -}}
+          {{- $isActive := or ($.IsMenuCurrent "main" .) (and (eq .URL "/") $.IsHome) (and (ne .URL "/") (hasPrefix $currentURL .URL)) -}}
+          <a
+            href="{{ .URL }}"
+            class="nav-link py-1 border-b-2 {{ if $isActive }}nav-link-active border-ember-primary{{ else }}border-transparent{{ end }}"
+            {{ if $isActive }}aria-current="page"{{ end }}
+          >
             {{ .Name }}
           </a>
-          {{ end }}
-        </div>
+        {{- end -}}
+      </div>
 
-        <div class="flex items-center gap-2">
-          {{ if .Site.Params.search.enabled }}
-          <button data-search-open class="p-2 text-text-muted hover:text-ember-primary transition-colors rounded-lg" aria-label="Search">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          </button>
-          {{ end }}
+      <div class="flex items-center gap-2">
+        {{ if .Site.Params.search.enabled }}
+        <button
+          type="button"
+          data-search-open
+          class="inline-flex items-center gap-2 px-2.5 py-1.5 border border-ember-border bg-ember-bg-secondary text-text-muted hover:text-ember-primary hover:border-ember-primary transition-colors font-mono text-xs"
+          style="border-radius: 2px;"
+          aria-label="Search site"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Search</span>
+          <kbd class="hidden md:inline text-[10px] px-1 border border-ember-border text-text-muted">Ctrl+K</kbd>
+        </button>
+        {{ end }}
 
-          <a href="{{ .Site.Params.social.github }}" target="_blank" rel="noopener noreferrer" class="hidden sm:flex p-2 text-text-muted hover:text-ember-primary transition-colors rounded-lg" aria-label="GitHub">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <a
+          href="{{ .Site.Params.social.github }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center justify-center w-9 h-9 border border-ember-border bg-ember-bg-secondary text-text-muted hover:text-ember-primary hover:border-ember-primary transition-colors"
+          style="border-radius: 2px;"
+          aria-label="GitHub profile"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-ember-border bg-ember-bg-secondary text-text-muted hover:text-ember-primary hover:border-ember-primary transition-colors"
+          style="border-radius: 2px;"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="w-5 h-5 menu-icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg class="w-5 h-5 menu-icon-close hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden pb-5 border-t border-ember-border pt-4">
+      <div class="flex flex-col gap-1">
+        {{- range .Site.Menus.main -}}
+          {{- $isActive := or ($.IsMenuCurrent "main" .) (and (eq .URL "/") $.IsHome) (and (ne .URL "/") (hasPrefix $currentURL .URL)) -}}
+          <a
+            href="{{ .URL }}"
+            class="nav-link py-2.5 px-3 border-l-2 {{ if $isActive }}nav-link-active border-ember-primary bg-ember-bg-secondary{{ else }}border-transparent hover:bg-ember-bg-secondary{{ end }}"
+            {{ if $isActive }}aria-current="page"{{ end }}
+          >
+            {{ .Name }}
           </a>
-
-          <button id="mobile-menu-btn" class="lg:hidden p-2 text-text-muted hover:text-ember-primary transition-colors rounded-lg" aria-label="Open menu" aria-expanded="false">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
-        </div>
+        {{- end -}}
       </div>
-
-      <div id="mobile-menu" class="hidden lg:hidden pb-4 border-t border-ember-border mt-2 pt-4">
-        <div class="flex flex-col gap-3">
-          {{ range .Site.Menus.main }}
-          <a href="{{ .URL }}" class="nav-link py-2">{{ .Name }}</a>
-          {{ end }}
-        </div>
+      <div class="mt-4 pt-4 border-t border-ember-border-subtle flex flex-wrap gap-2 px-1">
+        <a href="{{ .Site.Params.social.github }}" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm flex-1 justify-center">GitHub</a>
+        <a href="mailto:{{ .Site.Params.social.email }}" class="btn-primary btn-sm flex-1 justify-center">Email</a>
       </div>
-    </nav>
-  </div>
+    </div>
+  </nav>
 </header>
-
-<style>
-  #site-header.scrolled {
-    border-color: var(--color-border);
-    box-shadow: var(--glow-subtle);
-  }
-</style>

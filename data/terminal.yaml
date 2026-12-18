@@ -7,49 +7,55 @@ commands:
   help:
     output: |
       Available commands:
-        whoami     — Display identity
-        skills     — List technical skills
-        projects   — Show projects
-        contact    — Contact information
-        clear      — Clear terminal
-        help       — Show this message
+        whoami     : Display identity
+        skills     : List technical skills
+        projects   : Show projects
+        contact    : Contact information
+        ls         : List site directories
+        pwd        : Print working directory
+        clear      : Clear terminal
+        help       : Show this message
 
   whoami:
     output: |
       Handle:     zer0arc4
       Role:       Cybersecurity Student | Penetration Tester | Aspiring Red Teamer
-      Focus:      Offensive Security, CTFs, Tool Development
-      GitHub:     zer0arc4
-      Status:     Always learning, always hacking (ethically).
+      Focus:      Offensive Security, CTFs, Web & API Security, Tool Development
+      Location:   India
+      GitHub:     https://github.com/zer0arc4
+      Status:     Continuous hands-on offensive security practice.
 
   skills:
     output: |
       [Operating Systems]
-        Linux ████████░░ 75%    Windows ██████░░░░ 65%
+        Linux       ████████░░ 75%    Windows ██████░░░░ 65%
 
       [Networking]
-        TCP/IP ███████░░░ 72%   Nmap ████████░░ 78%
+        TCP/IP      ███████░░░ 72%   Nmap ████████░░ 78%
 
       [Programming]
-        Python ████████░░ 75%   Bash ███████░░░ 70%
+        Python      ████████░░ 75%   Bash ███████░░░ 70%
 
       [Security Tools]
-        Burp Suite ███████░░░ 70%   Metasploit ██████░░░░ 68%
-        Wireshark ███████░░░ 72%   Caido ██████░░░░ 65%
+        Burp Suite  ███████░░░ 70%   Metasploit ██████░░░░ 68%
+        Wireshark   ███████░░░ 72%   Caido      ██████░░░░ 65%
 
       [Domains]
         Web Security ███████░░░ 72%   API Security ███████░░░ 70%
 
   projects:
     output: |
-      [1] Cryptographic Hash Generator
-          → /projects/cryptographic-hash-generator/
+      [1] Keystroke Logging System
+          -> /projects/keystroke-logging-system/
 
-      [2] Student Database System
-          → /projects/student-database-system/
+      [2] Cryptographic Hash Generator
+          -> /projects/cryptographic-hash-generator/
 
-      [3] Future Security Tools
-          → /projects/future-security-tools/
+      [3] Student Database System
+          -> /projects/student-database-system/
+
+      [4] Future Security Tools
+          -> /projects/future-security-tools/
 
   certifications:
     output: |
@@ -57,9 +63,10 @@ commands:
 
   contact:
     output: |
-      Email:    alakatiritheshchandra04@gmail.com
+      Email:    iamzer0arc4@gmail.com
       GitHub:   https://github.com/zer0arc4
       LinkedIn: https://linkedin.com/in/alakati-rithesh-chandra
+      Discord:  zer0arc4 
 
   clear:
     output: ""

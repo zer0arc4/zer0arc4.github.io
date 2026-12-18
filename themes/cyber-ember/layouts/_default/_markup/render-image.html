@@ -1,0 +1,29 @@
+{{- $src := .Destination -}}
+{{- $alt := .Text -}}
+{{- $title := .Title -}}
+{{- $webp := replaceRE `\.(png|jpe?g)$` ".webp" $src -}}
+{{- $hasWebp := and (hasPrefix $src "/") (ne $webp $src) (fileExists (printf "static%s" $webp)) -}}
+{{- if .IsBlock -}}
+<figure class="md-figure">
+  {{- if $hasWebp -}}
+  <picture>
+    <source srcset="{{ $webp }}" type="image/webp">
+    <img src="{{ $src | safeURL }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  </picture>
+  {{- else -}}
+  <img src="{{ $src | safeURL }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  {{- end -}}
+  {{- with $title }}
+  <figcaption class="md-figcaption">{{ . }}</figcaption>
+  {{- end }}
+</figure>
+{{- else -}}
+  {{- if $hasWebp -}}
+  <picture>
+    <source srcset="{{ $webp }}" type="image/webp">
+    <img src="{{ $src | safeURL }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  </picture>
+  {{- else -}}
+  <img src="{{ $src | safeURL }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  {{- end -}}
+{{- end -}}

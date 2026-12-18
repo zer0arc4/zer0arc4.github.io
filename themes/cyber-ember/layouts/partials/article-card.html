@@ -1,16 +1,16 @@
 {{- $page := . -}}
-<article class="ember-card p-5 group relative">
-  <a href="{{ $page.RelPermalink }}" class="block pr-8">
+<article class="ember-card p-5 group relative flex flex-col justify-between h-full">
+  <a href="{{ $page.RelPermalink }}" class="block">
     <div class="flex flex-wrap items-center gap-2 mb-3">
       {{ with $page.Params.categories }}<span class="badge badge-platform">{{ index . 0 }}</span>{{ end }}
-      <time class="text-text-muted text-xs font-mono" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "Jan 2, 2006" }}</time>
+      <time class="text-text-muted text-xs font-mono" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006-01-02" }}</time>
     </div>
     <h3 class="text-text-primary font-semibold group-hover:text-ember-primary transition-colors mb-2">{{ $page.Title }}</h3>
     <p class="text-text-muted text-sm line-clamp-2 mb-3">{{ $page.Summary | default $page.Description | plainify | truncate 120 }}</p>
-    <div class="flex items-center justify-between text-xs text-text-muted">
+    <div class="flex items-center justify-between text-xs font-mono text-text-muted pt-3 border-t border-ember-border-subtle">
       <span>{{ $page.ReadingTime }} min read</span>
       {{ with $page.Params.tags }}
-      <div class="flex gap-1">{{ range first 2 . }}<span>#{{ . }}</span>{{ end }}</div>
+      <div class="flex gap-1.5">{{ range first 2 . }}<span>#{{ . }}</span>{{ end }}</div>
       {{ end }}
     </div>
   </a>

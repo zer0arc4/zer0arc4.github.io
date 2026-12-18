@@ -1,8 +1,9 @@
-<div class="mb-10">
+<div class="mb-10 pb-6 border-b border-ember-border">
   {{ partial "breadcrumbs.html" . }}
-  <h1 class="text-4xl font-bold text-text-primary mb-3">{{ .Title }}</h1>
+  <p class="section-eyebrow"><span class="w-3 h-px bg-ember-primary inline-block" aria-hidden="true"></span>Directory // {{ .Section | default "Index" }}</p>
+  <h1 class="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight mb-3">{{ .Title }}</h1>
   {{ with .Description }}
-  <p class="text-text-secondary text-lg max-w-3xl">{{ . }}</p>
+  <p class="text-text-secondary text-base sm:text-lg max-w-3xl">{{ . }}</p>
   {{ end }}
   {{ with .Content }}
   <div class="prose-ember mt-4 max-w-3xl">{{ . }}</div>

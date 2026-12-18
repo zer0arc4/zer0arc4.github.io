@@ -2,11 +2,7 @@
 (function () {
   'use strict';
 
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
-
+  function fallbackCopy(text) {
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
@@ -15,53 +11,135 @@
     document.body.appendChild(ta);
     ta.select();
 
+    let ok = false;
     try {
-      document.execCommand('copy');
+      ok = document.execCommand('copy');
     } finally {
       document.body.removeChild(ta);
     }
 
-    return Promise.resolve();
+    return ok ? Promise.resolve() : Promise.reject(new Error('Copy failed'));
   }
 
-  function flash(el, label) {
-    const prev = el.getAttribute('data-label') || el.textContent;
-    el.textContent = label;
-    window.setTimeout(() => {
-      el.textContent = prev;
-    }, 1600);
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return fallbackCopy(text);
+  }
+
+  function setCopyState(btn, tooltip, state) {
+    const defaultIcon = btn.querySelector('.copy-icon-default');
+    const successIcon = btn.querySelector('.copy-icon-success');
+    const errorIcon = btn.querySelector('.copy-icon-error');
+
+    btn.classList.remove('is-copied', 'is-error');
+    if (defaultIcon) defaultIcon.classList.toggle('hidden', state !== 'default');
+    if (successIcon) successIcon.classList.toggle('hidden', state !== 'copied');
+    if (errorIcon) errorIcon.classList.toggle('hidden', state !== 'error');
+
+    if (tooltip) {
+      tooltip.classList.remove('is-visible', 'is-copied', 'is-error');
+      if (state === 'copied') {
+        tooltip.textContent = 'Copied';
+        tooltip.classList.add('is-visible', 'is-copied');
+      } else if (state === 'error') {
+        tooltip.textContent = 'Failed';
+        tooltip.classList.add('is-visible', 'is-error');
+      } else {
+        tooltip.textContent = '';
+      }
+    }
+
+    if (state === 'copied') {
+      btn.classList.add('is-copied');
+      btn.setAttribute('aria-label', 'Copied to clipboard');
+    } else if (state === 'error') {
+      btn.classList.add('is-error');
+      btn.setAttribute('aria-label', 'Copy failed');
+    } else {
+      btn.setAttribute('aria-label', btn.dataset.defaultAria || 'Copy code');
+    }
+  }
+
+  function bindCopyButton(block) {
+    const btn = block.querySelector('[data-code-copy]');
+    const pre = block.querySelector('pre');
+    const tooltip = block.querySelector('[data-code-tooltip]');
+    if (!btn || !pre || btn.dataset.bound === 'true') return;
+
+    btn.dataset.bound = 'true';
+    btn.dataset.defaultAria = btn.getAttribute('aria-label') || 'Copy code';
+    let resetTimer = null;
+
+    btn.addEventListener('click', () => {
+      const code = pre.querySelector('code');
+      const rawText = (code || pre).textContent || '';
+      const exactText = rawText.replace(/\r?\n$/, '');
+
+      window.clearTimeout(resetTimer);
+
+      copyText(exactText)
+        .then(() => {
+          setCopyState(btn, tooltip, 'copied');
+          resetTimer = window.setTimeout(() => {
+            setCopyState(btn, tooltip, 'default');
+          }, 1800);
+        })
+        .catch(() => {
+          setCopyState(btn, tooltip, 'error');
+          resetTimer = window.setTimeout(() => {
+            setCopyState(btn, tooltip, 'default');
+          }, 1800);
+        });
+    });
   }
 
   function enhanceCodeBlocks() {
-    document.querySelectorAll(
-      '.prose-ember pre, .terminal-window pre'
-    ).forEach((pre) => {
-      if (
-        pre.parentElement &&
-        pre.parentElement.classList.contains('code-block')
-      ) {
-        return;
-      }
+    document.querySelectorAll('[data-code-terminal]').forEach(bindCopyButton);
+
+    // Fallback for any raw HTML <pre> not inside .code-terminal or .terminal-window
+    document.querySelectorAll('.prose-ember pre').forEach((pre) => {
+      if (pre.closest('[data-code-terminal]') || pre.closest('.terminal-window')) return;
 
       const wrap = document.createElement('div');
-      wrap.className = 'code-block';
+      wrap.className = 'code-terminal';
+      wrap.setAttribute('data-code-terminal', '');
+
+      const header = document.createElement('div');
+      header.className = 'code-terminal-header';
+      header.innerHTML = `
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="terminal-dot bg-ember-danger" aria-hidden="true"></span>
+          <span class="terminal-dot bg-ember-secondary" aria-hidden="true"></span>
+          <span class="terminal-dot bg-green-500" aria-hidden="true"></span>
+          <span class="code-terminal-title">zer0arc4 -- Terminal v2.0</span>
+        </div>
+        <div class="code-copy-wrap">
+          <span class="code-copy-tooltip" data-code-tooltip role="status" aria-live="polite"></span>
+          <button type="button" class="code-copy-btn" data-code-copy aria-label="Copy code" title="Copy code">
+            <svg class="w-4 h-4 copy-icon-default" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.75" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            <svg class="w-4 h-4 copy-icon-success hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <svg class="w-4 h-4 copy-icon-error hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      `;
+
+      const body = document.createElement('div');
+      body.className = 'code-terminal-body';
+
       pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(pre);
+      body.appendChild(pre);
+      wrap.appendChild(header);
+      wrap.appendChild(body);
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'code-copy';
-      btn.setAttribute('data-label', 'Copy');
-      btn.textContent = 'Copy';
-      btn.setAttribute('aria-label', 'Copy code');
-
-      btn.addEventListener('click', () => {
-        const code = pre.querySelector('code');
-        copyText((code || pre).innerText.replace(/\n$/, ''))
-          .then(() => flash(btn, 'Copied'));
-      });
-
-      wrap.appendChild(btn);
+      bindCopyButton(wrap);
     });
   }
 

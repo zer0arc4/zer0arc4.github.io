@@ -1,13 +1,17 @@
 {{- if gt .Paginator.TotalPages 1 -}}
-<nav aria-label="Pagination" class="flex items-center justify-center gap-4 mt-12">
+<nav aria-label="Pagination" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-12 pt-8 border-t border-ember-border">
   {{- if .Paginator.HasPrev -}}
   <a href="{{ .Paginator.Prev.URL }}" class="btn-ghost btn-sm">&larr; Previous</a>
+  {{- else -}}
+  <span class="btn-ghost btn-sm opacity-40 cursor-not-allowed" aria-disabled="true">&larr; Previous</span>
   {{- end -}}
-  <span class="text-text-muted text-sm">
-    Page {{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }}
+  <span class="text-text-muted font-mono text-xs uppercase tracking-wider">
+    Page {{ .Paginator.PageNumber }} / {{ .Paginator.TotalPages }}
   </span>
   {{- if .Paginator.HasNext -}}
   <a href="{{ .Paginator.Next.URL }}" class="btn-ghost btn-sm">Next &rarr;</a>
+  {{- else -}}
+  <span class="btn-ghost btn-sm opacity-40 cursor-not-allowed" aria-disabled="true">Next &rarr;</span>
   {{- end -}}
 </nav>
 {{- end -}}

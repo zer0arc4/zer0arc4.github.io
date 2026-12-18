@@ -4,31 +4,46 @@
   {{- $commandsJSON = merge $commandsJSON (dict $key (dict "output" $val.output "action" ($val.action | default ""))) -}}
 {{- end -}}
 
-<section class="py-16 bg-ember-bg-secondary">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="section-title">Interactive Terminal</h2>
-    <p class="section-subtitle">Try typing commands — start with <code class="text-ember-soft font-mono">help</code></p>
+<div
+  id="interactive-terminal"
+  class="terminal-window geo-corners w-full"
+  role="region"
+  aria-label="Interactive portfolio terminal"
+  data-prompt="{{ $terminal.prompt | default "zer0arc4@portfolio:~$" }}"
+  data-banner="{{ $terminal.banner }}"
+  data-commands="{{ $commandsJSON | jsonify }}"
+>
+  <div class="terminal-header">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="terminal-dot bg-ember-danger" aria-hidden="true"></span>
+      <span class="terminal-dot bg-ember-secondary" aria-hidden="true"></span>
+      <span class="terminal-dot bg-green-500" aria-hidden="true"></span>
+      <span class="ml-1.5 text-text-muted text-xs truncate">zer0arc4 -- bash</span>
+    </div>
+    <span class="text-[11px] text-text-muted hidden sm:inline font-mono">TAB autocomplete / UP history</span>
+  </div>
 
-    <div
-      id="interactive-terminal"
-      class="terminal-window max-w-3xl mx-auto"
-      data-prompt="{{ $terminal.prompt | default "zer0arc4@portfolio:~$" }}"
-      data-banner="{{ $terminal.banner }}"
-      data-commands="{{ $commandsJSON | jsonify }}"
-    >
-      <div class="terminal-header">
-        <span class="terminal-dot bg-red-500"></span>
-        <span class="terminal-dot bg-yellow-500"></span>
-        <span class="terminal-dot bg-green-500"></span>
-        <span class="ml-2 text-text-muted text-xs">zer0arc4 — bash</span>
-      </div>
-      <div class="terminal-body">
-        <div class="terminal-output"></div>
-        <div class="terminal-input-line">
-          <span class="terminal-prompt">{{ $terminal.prompt }}</span>
-          <input type="text" class="terminal-input" aria-label="Terminal input" autocomplete="off" spellcheck="false">
-        </div>
-      </div>
+  <div class="terminal-body">
+    <div class="terminal-output" aria-live="polite"></div>
+    <div class="terminal-input-line">
+      <label for="terminal-command-input" class="terminal-prompt">{{ $terminal.prompt | default "zer0arc4@portfolio:~$" }}</label>
+      <input
+        id="terminal-command-input"
+        type="text"
+        class="terminal-input"
+        placeholder="type 'help'..."
+        aria-label="Terminal command input"
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+      >
     </div>
   </div>
-</section>
+
+  <div class="px-3 sm:px-4 py-2.5 border-t border-ember-border bg-ember-bg-secondary flex flex-wrap items-center gap-1.5" aria-label="Quick terminal commands">
+    <span class="text-[11px] font-mono text-text-muted mr-1 uppercase tracking-wider">Cmd:</span>
+    {{- range (slice "help" "whoami" "skills" "projects" "contact" "ls" "clear") -}}
+    <button type="button" class="terminal-cmd-chip" data-terminal-cmd="{{ . }}">{{ . }}</button>
+    {{- end -}}
+  </div>
+</div>

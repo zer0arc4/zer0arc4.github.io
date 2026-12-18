@@ -1,30 +1,33 @@
-{{- /* Builds a sorted slice of activity dicts from writeups and projects */ -}}
+{{- /* Builds a sorted slice of all activity records sorted strictly by timestamp descending (newest first) */ -}}
 {{- $activities := slice -}}
 
 {{- range .Site.RegularPages -}}
-  {{- if and .File (hasPrefix .File.Dir "writeups/") (not .Draft) (eq .Kind "page") -}}
-    {{- $summary := .Summary | default .Description | plainify | truncate 120 -}}
-    {{- $activities = $activities | append (dict
-      "title" .Title
-      "date" .Date
-      "url" .RelPermalink
-      "type" "writeup"
-      "summary" $summary
-    ) -}}
+  {{- if and (not .Draft) (eq .Kind "page") -}}
+    {{- $isWriteup := or (eq .Section "writeups") (and .File (hasPrefix (replace .File.Dir "\\" "/") "writeups/")) -}}
+    {{- $isProject := eq .Section "projects" -}}
+    {{- $isActivity := eq .Section "activity" -}}
+    {{- if or $isWriteup $isProject $isActivity -}}
+      {{- $type := "activity" -}}
+      {{- if $isWriteup -}}
+        {{- $type = "writeup" -}}
+      {{- else if $isProject -}}
+        {{- $type = "project" -}}
+      {{- else if .Params.type -}}
+        {{- $type = .Params.type -}}
+      {{- end -}}
+      {{- $summary := .Description | default (.Summary | plainify) | truncate 140 -}}
+      {{- $activities = $activities | append (dict
+        "title" .Title
+        "date" .Date
+        "sortKey" (.Date.UTC.Format "2006-01-02T15:04:05Z")
+        "url" .RelPermalink
+        "type" $type
+        "platform" (.Params.platform | default "")
+        "difficulty" (.Params.difficulty | default "")
+        "summary" $summary
+      ) -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 
-{{- range where .Site.RegularPages "Section" "projects" -}}
-  {{- if not .Draft -}}
-    {{- $summary := .Summary | default .Description | plainify | truncate 120 -}}
-    {{- $activities = $activities | append (dict
-      "title" .Title
-      "date" .Date
-      "url" .RelPermalink
-      "type" "project"
-      "summary" $summary
-    ) -}}
-  {{- end -}}
-{{- end -}}
-
-{{- .Scratch.Set "activities" (sort $activities "date" "desc") -}}
+{{- .Scratch.Set "activities" (sort $activities "sortKey" "desc") -}}

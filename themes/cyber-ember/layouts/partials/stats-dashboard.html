@@ -1,7 +1,7 @@
 {{- $stats := hugo.Data.stats -}}
 {{- $writeupCount := 0 -}}
 {{- range .Site.RegularPages -}}
-  {{- if and .File (hasPrefix .File.Dir "writeups/") (not .Draft) (eq .Kind "page") -}}
+  {{- if and (or (eq .Section "writeups") (and .File (hasPrefix (replace .File.Dir "\\" "/") "writeups/"))) (not .Draft) (eq .Kind "page") -}}
     {{- $writeupCount = add $writeupCount 1 -}}
   {{- end -}}
 {{- end -}}
@@ -15,16 +15,21 @@
   "learning_hours" $stats.overrides.learning_hours
 -}}
 
-<section class="py-16 bg-ember-bg-secondary">
+<section class="py-14 sm:py-16 border-b border-ember-border{{ if .IsHome }} section-bg-telemetry{{ end }}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="section-title text-center">Statistics Dashboard</h2>
-    <p class="section-subtitle text-center">Tracking progress across labs, projects, and learning</p>
+    <div class="mb-8">
+      <p class="section-eyebrow"><span class="w-3 h-px bg-ember-primary inline-block" aria-hidden="true"></span>03 // Telemetry</p>
+      <h2 class="section-title">Statistics Dashboard</h2>
+      <p class="section-subtitle mb-0">Tracking progress across labs, projects, and learning</p>
+    </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-      {{ range slice "writeups" "projects" "labs" "learning_hours" }}
-      <div class="ember-card p-6 text-center">
-        <div class="stat-counter" data-counter data-target="{{ index $counters . }}">0</div>
-        <p class="text-text-muted text-sm mt-2">{{ index $stats.labels . }}</p>
+    <div class="grid grid-cols-2 lg:grid-cols-4 border border-ember-border bg-ember-bg-secondary">
+      {{ range $idx, $key := slice "writeups" "projects" "labs" "learning_hours" }}
+      <div class="p-6 sm:p-7 border-b lg:border-b-0 {{ if eq $idx 0 }}border-r{{ else if eq $idx 1 }}lg:border-r{{ else if eq $idx 2 }}border-r border-b-0{{ end }} border-ember-border">
+        <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-text-muted mb-2">
+          // {{ index $stats.labels $key }}
+        </div>
+        <div class="stat-counter">{{ index $counters $key }}</div>
       </div>
       {{ end }}
     </div>

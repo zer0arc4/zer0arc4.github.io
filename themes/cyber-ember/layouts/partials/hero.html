@@ -1,44 +1,79 @@
-<section class="relative overflow-hidden py-20 md:py-28">
-  <div class="absolute inset-0 bg-gradient-to-br from-ember-primary/5 via-transparent to-ember-secondary/5"></div>
-  <div class="absolute top-1/4 -right-32 w-96 h-96 bg-ember-primary/10 rounded-full blur-3xl"></div>
-  <div class="absolute bottom-1/4 -left-32 w-96 h-96 bg-ember-secondary/10 rounded-full blur-3xl"></div>
+{{- $writeupCount := 0 -}}
+{{- range .Site.RegularPages -}}
+  {{- $isWriteup := or (eq .Section "writeups") (and .File (hasPrefix (replace .File.Dir "\\" "/") "writeups/")) -}}
+  {{- if and $isWriteup (not .Draft) (eq .Kind "page") -}}
+    {{- $writeupCount = add $writeupCount 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- $projectCount := len (where .Site.RegularPages "Section" "projects") -}}
 
-  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <div class="flex justify-center mb-8 animate-fade-in">
-      <div class="relative">
-        <div class="absolute inset-0 bg-gradient-primary rounded-2xl blur-2xl opacity-20"></div>
-        <img
-          src="/images/profile/avatar.svg"
-          alt="{{ .Site.Params.brand.name }}"
-          class="relative w-28 h-28 md:w-36 md:h-36 rounded-2xl object-cover border-2 border-ember-border glow-border"
-          width="144"
-          height="144"
-          loading="eager"
-        >
-      </div>
-    </div>
+<section class="relative border-b border-ember-border geo-grid-bg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-    <div class="animate-slide-up">
-      <p class="text-ember-primary font-mono text-sm mb-4 tracking-wider uppercase">// Cybersecurity Portfolio</p>
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-text-primary leading-tight mb-4">
-        {{ .Site.Params.brand.name }}
-      </h1>
-      <p class="text-lg md:text-xl text-ember-soft font-medium mb-6">
-        {{ .Site.Params.brand.title }}
-      </p>
-      <p class="text-text-secondary text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
-        {{ hugo.Data.site.intro | markdownify }}
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="{{ .Site.Params.social.github }}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub
-        </a>
-        <a href="{{ .Site.Params.social.linkedin }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-          LinkedIn
-        </a>
-        <a href="{{ "/contact/" | relURL }}" class="btn-ghost">Contact</a>
+      <!-- Editorial Identity & Headline (No Profile Picture) -->
+      <div class="lg:col-span-6 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 border border-ember-border bg-ember-bg-secondary font-mono text-xs uppercase tracking-[0.18em] text-ember-primary mb-6">
+            <span class="w-1.5 h-1.5 bg-ember-primary" aria-hidden="true"></span>
+            <span>{{ .Site.Params.brand.name }} // Offensive Security</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-primary tracking-tight leading-[1.1] mb-5">
+            Penetration Testing, CTF Research &amp; Security Tooling.
+          </h1>
+
+          <p class="text-ember-soft font-mono text-sm sm:text-base mb-5">
+            {{ .Site.Params.brand.name }} | {{ .Site.Params.brand.title }}
+          </p>
+
+          <p class="text-text-secondary text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+            {{ hugo.Data.site.intro | markdownify }}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 mb-10">
+            <a href="{{ "/writeups/" | relURL }}" class="btn-primary">
+              <span>Browse Writeups</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M5 12h14m-6-6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a href="{{ .Site.Params.social.github }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>View GitHub</span>
+            </a>            
+            <a href="{{ "/contact/" | relURL }}" class="btn-ghost">Contact</a>
+          </div>
+        </div>
+
+        <!-- Geometric Telemetry Strip (Real Site Counts Only) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 border border-ember-border bg-ember-bg-secondary">
+          <div class="p-3.5 sm:p-4 border-r border-ember-border">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-text-muted mb-1">Writeups</div>
+            <div class="font-mono text-xl sm:text-2xl font-bold text-text-primary">{{ $writeupCount }}</div>
+          </div>
+          <div class="p-3.5 sm:p-4 sm:border-r border-ember-border">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-text-muted mb-1">Projects</div>
+            <div class="font-mono text-xl sm:text-2xl font-bold text-text-primary">{{ $projectCount }}</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 border-t sm:border-t-0 border-ember-border p-3.5 sm:p-4">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-text-muted mb-1">Focus</div>
+            <div class="font-mono text-sm sm:text-base font-semibold text-ember-primary pt-0.5">Web / API / AD</div>
+          </div>
+        </div>
       </div>
+
+      <!-- Restored Original Interactive Terminal (Increased Desktop Height) -->
+      <div class="lg:col-span-6 w-full">
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-xs text-text-muted">
+          <span class="uppercase tracking-wider text-ember-soft">00 // Interactive Shell</span>
+          <span>Run <code class="text-ember-primary">help</code> or click a command</span>
+        </div>
+        {{ partial "terminal.html" . }}
+      </div>
+
     </div>
   </div>
 </section>

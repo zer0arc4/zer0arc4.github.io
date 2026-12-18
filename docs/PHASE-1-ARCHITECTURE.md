@@ -1,6 +1,6 @@
 # Cyber Ember — Phase 1 Architecture Blueprint
 
-> **Author:** Rithesh Chandra Alakati  
+> **Author:** zer0arc4  
 > **Stack:** Hugo Extended · Tailwind CSS · GitHub Pages  
 > **Status:** Awaiting approval before Phase 2 implementation
 
@@ -148,7 +148,6 @@ layouts/
 | `hero.html` | Homepage hero section |
 | `terminal.html` | Interactive CLI widget |
 | `stats-dashboard.html` | Animated counters |
-| `skills-matrix.html` | Skill proficiency grid |
 | `learning-timeline.html` | Chronological milestones |
 | `writeup-card.html` | Reusable writeup card |
 | `project-card.html` | Reusable project card |
@@ -172,7 +171,6 @@ layouts/
 | `terminal` | Inline terminal output blocks |
 | `figure` | Responsive images with caption |
 | `button` | CTA buttons (resume, GitHub, etc.) |
-| `skill-bar` | Inline skill proficiency bar |
 | `stats` | Inline stat counter |
 | `details` | Collapsible sections (spoiler-free writeups) |
 
@@ -199,7 +197,6 @@ Static UI elements that change infrequently live in `data/` — not in templates
 ```
 data/
 ├── site.yaml           # Name, title, tagline, social links, email
-├── skills.yaml         # Skills matrix with proficiency levels
 ├── timeline.yaml       # Learning timeline events
 ├── stats.yaml          # Manual stat overrides (auto-counted where possible)
 ├── certifications.yaml # Certification registry (also content/certifications/)
@@ -275,7 +272,6 @@ Pirtfolio/                              # Repository root
 │       └── _index.md
 ├── data/
 │   ├── site.yaml
-│   ├── skills.yaml
 │   ├── timeline.yaml
 │   ├── stats.yaml
 │   ├── navigation.yaml
@@ -355,7 +351,7 @@ draft: false
 description: "SEO meta description (150–160 chars)"
 summary: "Card/list excerpt"
 featured_image: "/images/og/default.png"
-author: "Rithesh Chandra Alakati"
+author: "zer0arc4"
 tags: []
 categories: []
 ---
@@ -508,7 +504,7 @@ career_goals: "..."
 ---
 title: "Contact"
 type: "contact"
-email: "rithesh@example.com"
+email: "iamzer0arc4@gmail.com"
 github: "https://github.com/username"
 linkedin: "https://linkedin.com/in/username"
 form_enabled: true
@@ -901,8 +897,8 @@ xl:  1280px  — Wide desktop
 
 | Type | URL | `baseURL` |
 |------|-----|-----------|
-| User site | `https://ritheshalakati.github.io/` | `https://ritheshalakati.github.io/` |
-| Project site | `https://ritheshalakati.github.io/Pirtfolio/` | `https://ritheshalakati.github.io/Pirtfolio/` |
+| User site | `https://zer0arc4.github.io/` | `https://zer0arc4.github.io/` |
+| Project site | `https://zer0arc4.github.io/Pirtfolio/` | `https://zer0arc4.github.io/Pirtfolio/` |
 
 > **Decision needed in Phase 2:** Confirm GitHub username and whether this is a user site or project site repo.
 
@@ -993,7 +989,7 @@ hugo server -D --disableFastRender   # Hot reload dev server
 
 ### 10.6 Custom Domain (Optional, Future)
 
-- Add `CNAME` file in `static/` (e.g., `ritheshalakati.dev`)
+- Add `CNAME` file in `static/` (e.g., `zer0arc4.github.io`)
 - Configure DNS A/CNAME records
 - Enable HTTPS (automatic via GitHub Pages)
 - Update `baseURL` in `config/production/hugo.toml`
@@ -1073,7 +1069,7 @@ Please confirm or provide:
 
 | # | Decision | Default Assumption |
 |---|----------|-------------------|
-| 1 | **GitHub username** | `ritheshalakati` |
+| 1 | **GitHub username** | `zer0arc4` |
 | 2 | **Site type** | Project site (`/Pirtfolio/`) |
 | 3 | **Email address** | Placeholder until provided |
 | 4 | **Profile image** | Placeholder SVG avatar |

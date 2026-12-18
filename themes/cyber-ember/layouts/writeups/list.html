@@ -3,43 +3,59 @@
 {{- $platforms := slice -}}
 {{- range $root.Sections -}}
   {{- $count := len .RegularPagesRecursive -}}
-  {{- $platforms = $platforms | append (dict "page" . "count" $count "n" (mul $count -1)) -}}
+  {{- if gt $count 0 -}}
+    {{- $platforms = $platforms | append (dict "page" . "count" $count "n" (mul $count -1)) -}}
+  {{- end -}}
 {{- end -}}
 {{- $platforms = sort $platforms "n" -}}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+<div class="page-bg-writeups flex-1">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
   {{ partial "section-header.html" . }}
 
-  <div class="flex flex-wrap gap-3 mb-10">
-    <a href="{{ $root.RelPermalink }}" class="badge badge-platform px-4 py-2{{ if eq .RelPermalink $root.RelPermalink }} bg-ember-primary/30{{ end }}">All</a>
+  <div class="flex flex-wrap gap-2 mb-10" aria-label="Filter writeups by platform">
+    <a href="{{ $root.RelPermalink }}" class="badge px-3 py-1.5 transition-colors {{ if eq .RelPermalink $root.RelPermalink }}bg-ember-primary text-ember-bg border-ember-primary{{ else }}badge-platform hover:border-ember-primary{{ end }}">
+      All ({{ len $root.RegularPagesRecursive }})
+    </a>
     {{- range $platforms -}}
-    <a href="{{ .page.RelPermalink }}" class="badge badge-platform px-4 py-2 hover:bg-ember-primary/20 transition-colors{{ if eq $.RelPermalink .page.RelPermalink }} bg-ember-primary/30{{ end }}">
+    <a href="{{ .page.RelPermalink }}" class="badge px-3 py-1.5 transition-colors {{ if eq $.RelPermalink .page.RelPermalink }}bg-ember-primary text-ember-bg border-ember-primary{{ else }}badge-platform hover:border-ember-primary{{ end }}">
       {{ .page.Title }} ({{ .count }})
     </a>
     {{- end -}}
   </div>
 
   {{ if .IsSection }}
-    {{ if gt (len .RegularPages) 0 }}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {{ range .RegularPages }}
-        {{ partial "writeup-card.html" . }}
-      {{ end }}
-    </div>
-    {{ else if eq .RelPermalink $root.RelPermalink }}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {{- range $platforms -}}
-      <article class="ember-card p-6 text-center group relative">
-        
-        <a href="{{ .page.RelPermalink }}" class="block">
-          <h3 class="text-text-primary font-semibold text-lg group-hover:text-ember-primary transition-colors">{{ .page.Title }}</h3>
-          <p class="text-text-muted text-sm mt-2">{{ .count }} writeups</p>
+    {{ if eq .RelPermalink $root.RelPermalink }}
+      <!-- Platform Overview Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-ember-border border border-ember-border mb-12">
+        {{- range $platforms -}}
+        <a href="{{ .page.RelPermalink }}" class="bg-ember-bg-secondary p-4 hover:bg-ember-surface transition-colors group block">
+          <div class="font-mono text-xs uppercase tracking-wider text-text-primary group-hover:text-ember-primary transition-colors truncate">{{ .page.Title }}</div>
+          <div class="font-mono text-lg font-bold text-ember-soft mt-1">{{ .count }}</div>
         </a>
-      </article>
-      {{- end -}}
-    </div>
+        {{- end -}}
+      </div>
+
+      {{- $allWriteups := $root.RegularPagesRecursive.ByDate.Reverse -}}
+      {{- $paginator := .Paginate $allWriteups -}}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {{ range $paginator.Pages }}
+          {{ partial "writeup-card.html" . }}
+        {{ end }}
+      </div>
+      {{ partial "pagination.html" . }}
+    {{ else if gt (len .RegularPagesRecursive) 0 }}
+      {{- $paginator := .Paginate .RegularPagesRecursive.ByDate.Reverse -}}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {{ range $paginator.Pages }}
+          {{ partial "writeup-card.html" . }}
+        {{ end }}
+      </div>
+      {{ partial "pagination.html" . }}
     {{ else }}
-    <p class="text-text-muted">No writeups published yet.</p>
+      <p class="text-text-muted font-mono text-sm">No writeups published yet.</p>
     {{ end }}
   {{ end }}
+</div>
 </div>
 {{ end }}

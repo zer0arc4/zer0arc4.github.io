@@ -4,7 +4,7 @@ date: 2025-06-01
 description: "Upcoming offensive security tooling projects in development."
 summary: "A collection of planned security tools including recon automation, payload generators, and lab utilities."
 featured: true
-featured_image: "/images/projects/placeholder.svg"
+featured_image: "/images/projects/future-tools-cover.svg"
 technologies: ["Python", "Bash", "Go"]
 github: "https://github.com/zer0arc4"
 status: "in-progress"

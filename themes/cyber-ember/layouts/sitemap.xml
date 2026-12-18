@@ -1,15 +1,15 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {{ range .Site.RegularPages }}
+  {{- range where .Site.Pages "Kind" "in" (slice "home" "section" "page") -}}
+    {{- if and (ne .RelPermalink "/404.html") (ne .Title "Page Not Found") -}}
     <url>
       <loc>{{ .Permalink }}</loc>
-
       {{ with .Lastmod }}
       <lastmod>{{ .Format "2006-01-02T15:04:05Z07:00" }}</lastmod>
       {{ end }}
-
-      <changefreq>monthly</changefreq>
-      <priority>0.8</priority>
+      <changefreq>{{ if .IsHome }}weekly{{ else }}monthly{{ end }}</changefreq>
+      <priority>{{ if .IsHome }}1.0{{ else if .IsSection }}0.8{{ else }}0.7{{ end }}</priority>
     </url>
-  {{ end }}
+    {{- end -}}
+  {{- end -}}
 </urlset>

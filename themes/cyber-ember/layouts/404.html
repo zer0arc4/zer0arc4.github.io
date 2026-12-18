@@ -1,11 +1,34 @@
 {{ define "main" }}
-<div class="max-w-2xl mx-auto px-4 py-24 text-center">
-  <p class="text-ember-primary font-mono text-sm mb-4">// Error 404</p>
-  <h1 class="text-6xl font-bold text-gradient mb-4">404</h1>
-  <p class="text-text-secondary text-lg mb-8">Page not found. The resource you're looking for doesn't exist or has been moved.</p>
-  <div class="flex flex-wrap justify-center gap-4">
-    <a href="{{ "/" | relURL }}" class="btn-primary">Go Home</a>
-    <button data-search-open class="btn-ghost">Search</button>
+<section class="geo-grid-bg border-b border-ember-border">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <div class="geo-frame geo-corners p-5 sm:p-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5 flex justify-center">
+          <svg viewBox="0 0 220 220" class="w-44 h-44 sm:w-52 sm:h-52" fill="none" aria-hidden="true">
+            <rect x="10" y="10" width="200" height="200" stroke="#374151" stroke-width="1.5" fill="#0B0F19"/>
+            <path d="M10 34V10H34M186 10H210V34M10 186V210H34M186 210H210V186" stroke="#FF6B00" stroke-width="3"/>
+            <polygon points="110,36 184,110 110,184 36,110" stroke="#374151" stroke-width="1.5" fill="#111827"/>
+            <line x1="36" y1="110" x2="184" y2="110" stroke="#263244" stroke-width="1"/>
+            <line x1="110" y1="36" x2="110" y2="184" stroke="#263244" stroke-width="1"/>
+            <text x="110" y="122" text-anchor="middle" fill="#FF6B00" font-family="monospace" font-size="44" font-weight="700">404</text>
+          </svg>
+        </div>
+        <div class="md:col-span-7">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-ember-primary mb-3">ERR // ROUTE_NOT_FOUND</p>
+          <h1 class="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight mb-4">Page Not Found</h1>
+          <p class="text-text-secondary text-base leading-relaxed mb-8">
+            The requested route does not exist, has been moved, or the URL contains a typo. Return to the homepage or search the portfolio index.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="{{ "/" | relURL }}" class="btn-primary">Return Home</a>
+            {{ if .Site.Params.search.enabled }}
+            <button type="button" data-search-open class="btn-ghost">Search Site</button>
+            {{ end }}
+            <a href="{{ "/writeups/" | relURL }}" class="btn-ghost">Writeups</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 {{ end }}

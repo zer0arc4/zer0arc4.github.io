@@ -1,20 +1,13 @@
 {{- if and .TableOfContents (gt (len .TableOfContents) 32) -}}
-
-<details class="toc-mobile xl:hidden mb-8" data-toc-mobile>
-
-  <summary class="toc-mobile-summary cursor-pointer select-none">
-
-    Table of Contents
-
+<details class="toc-mobile lg:hidden mb-8" data-toc-mobile>
+  <summary class="toc-mobile-summary">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 min-w-0">
+      <span class="font-mono uppercase tracking-[0.18em] text-[11px] font-semibold text-ember-primary shrink-0">On This Page</span>
+      <span class="text-xs text-text-secondary truncate" data-toc-current-label>Jump to section</span>
+    </div>
   </summary>
-
-  <nav class="toc-mobile-nav toc-content pt-4" aria-label="Table of contents">
-
+  <nav class="toc-mobile-nav toc-content" aria-label="Table of contents">
     {{ .TableOfContents }}
-
   </nav>
-
 </details>
-
 {{- end -}}
-

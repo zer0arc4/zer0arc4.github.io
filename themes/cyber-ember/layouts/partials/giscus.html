@@ -2,7 +2,7 @@
 {{- if .Site.Params.comments.enabled -}}
   {{- if eq .Section "notes" -}}
     {{- $showComments = .Params.comments | default .Site.Params.comments.notes_default -}}
-  {{- else if or (eq .Section "writeups") (and .File (hasPrefix .File.Dir "writeups/")) -}}
+  {{- else if or (eq .Section "writeups") (and .File (hasPrefix (replace .File.Dir "\\" "/") "writeups/")) -}}
     {{- $showComments = .Params.comments | default .Site.Params.comments.writeups_default -}}
   {{- else -}}
     {{- $showComments = .Params.comments | default false -}}

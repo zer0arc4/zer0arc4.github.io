@@ -1,17 +1,16 @@
 name: "zer0arc4"
 title: "Cybersecurity Student | Penetration Tester | Aspiring Red Teamer"
-tagline: "Documenting my journey through cybersecurity, penetration testing, CTFs, research, and tool development."
-email: "alakatiritheshchandra04@gmail.com"
+tagline: "Documenting offensive security practice through CTF writeups, lab machines, vulnerability research, and security tooling."
+email: "iamzer0arc4@gmail.com"
 location: "India"
 logo: "/images/logo.svg"
 
 social:
   github: "https://github.com/zer0arc4"
   linkedin: "https://linkedin.com/in/alakati-rithesh-chandra"
-  email: "mailto:alakatiritheshchandra04@gmail.com"
+  discord: "https://discord.com/users/1376897339662270515"
+  discord_username: "zer0arc4"
+  email: "mailto:iamzer0arc4@gmail.com"
 
 intro: |
-  Cybersecurity student passionate about penetration testing, red teaming, and 
-  continuous learning. Documenting the journey through CTF writeups, lab machines, 
-  security research, and tool development — building practical skills across 
-  offensive security, networking, and application security.
+  Cybersecurity student focused on penetration testing, red teaming, and security tool development. Documenting practical methodology across CTF writeups, lab machines, web and API security, Active Directory, and offensive scripting.

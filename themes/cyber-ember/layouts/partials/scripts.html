@@ -1,16 +1,15 @@
 {{ $nav := resources.Get "js/nav.js" }}
-{{ $stats := resources.Get "js/stats.js" }}
 {{ $search := resources.Get "js/search.js" }}
 {{ $toc := resources.Get "js/toc.js" }}
 {{ $copy := resources.Get "js/copy.js" }}
+{{ $terminal := resources.Get "js/terminal.js" }}
+{{ $contact := resources.Get "js/contact.js" }}
 
-{{ $js := slice $nav $stats $toc $copy }}
+{{ $js := slice $nav $toc $copy $contact }}
 {{ if .Site.Params.search.enabled }}
   {{ $js = $js | append $search }}
 {{ end }}
-
-{{ if and .IsHome .Site.Params.features.terminal }}
-  {{ $terminal := resources.Get "js/terminal.js" }}
+{{ if .Site.Params.features.terminal }}
   {{ $js = $js | append $terminal }}
 {{ end }}
 

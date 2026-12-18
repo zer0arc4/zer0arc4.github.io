@@ -5,7 +5,7 @@ date: 2026-09-28T17:49:32+05:30
 description: "VulNyx CraftFall writeup covering Craft CMS enumeration, CVE-2025-32432 exploitation, remote code execution, scheduled-task abuse, lateral movement, SSH access, and sudo-based privilege escalation through autoconf."
 summary: "Compromised the CraftFall machine by exploiting Craft CMS 5.6.16 through CVE-2025-32432 to obtain a www-data shell, abusing a world-writable scheduled script to move to zer0arc4, establishing stable SSH access, and exploiting sudo-enabled autoconf through the AUTOM4TE environment variable to obtain root."
 platform: "vulnyx"
-difficulty: "medium"
+difficulty: "easy"
 os: "Linux"
 status: "active"
 featured: true

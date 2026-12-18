@@ -2,7 +2,9 @@
 
 {{- $pageTitle := "" -}}
 {{- if .IsHome -}}
-  {{- $pageTitle = printf "%s — %s" $siteName (.Site.Params.brand.title | default .Site.Params.tagline) -}}
+  {{- $pageTitle = printf "%s | %s" $siteName (.Site.Params.brand.title | default .Site.Params.tagline) -}}
+{{- else if eq .Kind "404" -}}
+  {{- $pageTitle = printf "404 Page Not Found | %s" $siteName -}}
 {{- else if eq .Kind "term" -}}
   {{- $pageTitle = printf "%s: %s | %s" (.Data.Singular | title) .Title $siteName -}}
 {{- else if .Title -}}
@@ -12,7 +14,9 @@
 {{- end -}}
 
 {{- $description := "" -}}
-{{- if .Description -}}
+{{- if eq .Kind "404" -}}
+  {{- $description = "The requested page does not exist or has been moved." -}}
+{{- else if .Description -}}
   {{- $description = .Description -}}
 {{- else if .Summary -}}
   {{- $description = .Summary | plainify -}}
@@ -29,7 +33,7 @@
 
 {{- $ogType := "website" -}}
 {{- if .IsPage -}}
-  {{- if and .File (hasPrefix .File.Dir "writeups/") -}}
+  {{- if or (eq .Section "writeups") (and .File (hasPrefix (replace .File.Dir "\\" "/") "writeups/")) -}}
     {{- $ogType = "article" -}}
   {{- end -}}
 {{- end -}}

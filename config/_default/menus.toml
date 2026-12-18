@@ -53,7 +53,6 @@
   url = '/activity/'
   weight = 40
 
-
 [[footer]]
   name = 'About'
   url = '/about/'
@@ -63,3 +62,13 @@
   name = 'Contact'
   url = '/contact/'
   weight = 80
+
+[[legal]]
+  name = 'Privacy Policy'
+  url = '/privacy-policy/'
+  weight = 10
+
+[[legal]]
+  name = 'Terms and Conditions'
+  url = '/terms-and-conditions/'
+  weight = 20

@@ -4,7 +4,7 @@ date: 2026-12-15T16:30:37+05:30
 description: "HackMyVM Hiden writeup covering unauthenticated remote shell access and Linux kernel privilege escalation using CVE-2026-31431."
 summary: "Gained unauthenticated command execution through port 51820, obtained a shell as hidden, and exploited the Copy Fail kernel vulnerability to gain root access."
 platform: "hackmyvm"
-difficulty: "medium"
+difficulty: "easy"
 os: "Linux"
 status: "active"
 featured: true

@@ -4,7 +4,7 @@ date: 2025-01-20
 description: "Full-stack student database management system with CRUD operations."
 summary: "Database application for managing student records with search, filter, and export capabilities."
 featured: true
-featured_image: "/images/projects/placeholder.svg"
+featured_image: "/images/projects/student-db-cover.svg"
 technologies: ["Java", "SQL", "JDBC"]
 github: "https://github.com/zer0arc4"
 status: "completed"

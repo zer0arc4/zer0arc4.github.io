@@ -1,21 +1,25 @@
 {{ define "main" }}
-<article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" data-pagefind-body>
+<div class="page-bg-projects flex-1">
+<article class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" data-pagefind-body data-pagefind-filter="section:Projects">
   <div class="max-w-4xl">
-    {{ partial "breadcrumbs.html" . }}
+    <div data-pagefind-ignore>{{ partial "breadcrumbs.html" . }}</div>
 
-    <header class="mb-8 relative">
+    <header class="geo-frame geo-corners p-6 sm:p-8 mb-8">
       <div class="flex flex-wrap items-center gap-2 mb-4">
         {{ with .Params.status }}
-        <span class="badge badge-platform">{{ . }}</span>
+        <span class="badge badge-platform" data-pagefind-meta="status:{{ . }}">{{ . }}</span>
         {{ end }}
+        <time class="font-mono text-xs text-text-muted" datetime="{{ .Date.Format "2006-01-02" }}" data-pagefind-meta="date">{{ .Date.Format "2006-01-02" }}</time>
       </div>
-      <h1 class="text-4xl font-bold text-text-primary mb-4">{{ .Title }}</h1>
-      <p class="text-text-secondary text-lg mb-6">{{ .Description }}</p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-text-primary tracking-tight mb-4" data-pagefind-meta="title">{{ .Title }}</h1>
+      <p class="text-text-secondary text-base sm:text-lg mb-6">{{ .Description }}</p>
 
-      <div class="flex flex-wrap gap-4">
+      <div class="flex flex-wrap gap-3">
         {{ with .Params.github }}
         <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
           View on GitHub
         </a>
         {{ end }}
@@ -25,26 +29,60 @@
       </div>
 
       {{ with .Params.technologies }}
-      <div class="flex flex-wrap gap-2 mt-6">
+      <div class="flex flex-wrap gap-1.5 mt-6 pt-5 border-t border-ember-border-subtle">
         {{ range . }}
-        <span class="badge bg-ember-bg-secondary text-ember-soft">{{ . }}</span>
+        <span class="badge badge-neutral text-ember-soft">{{ . }}</span>
         {{ end }}
       </div>
       {{ end }}
     </header>
 
     {{ with .Params.featured_image }}
-    <img src="{{ . }}" alt="{{ $.Title }}" class="rounded-xl border border-ember-border mb-8 w-full" loading="lazy">
+    {{- $imgPath := . -}}
+    {{- $webp := replaceRE `\.(png|jpe?g)$` ".webp" $imgPath -}}
+    <div class="border border-ember-border bg-ember-bg-secondary mb-8 overflow-hidden" style="border-radius: 2px;">
+      {{ if and (ne $webp $imgPath) (fileExists (printf "static%s" $webp)) }}
+      <picture>
+        <source srcset="{{ $webp }}" type="image/webp">
+        <img src="{{ $imgPath }}" alt="{{ $.Title }}" class="w-full block" loading="eager" decoding="async">
+      </picture>
+      {{ else }}
+      <img src="{{ $imgPath }}" alt="{{ $.Title }}" class="w-full block" loading="eager" decoding="async">
+      {{ end }}
+    </div>
     {{ end }}
 
-    <div class="prose-ember">
+    {{ with .Params.features }}
+    <section class="geo-frame p-5 sm:p-6 mb-10" aria-label="Project key highlights">
+      <div class="font-mono text-xs uppercase tracking-[0.18em] text-ember-primary font-semibold mb-4 pb-2.5 border-b border-ember-border-subtle">
+        Project Highlights
+      </div>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {{ range . }}
+        <li class="flex items-start gap-2.5 text-sm text-text-secondary">
+          <span class="w-1.5 h-1.5 bg-ember-primary shrink-0 mt-2" aria-hidden="true"></span>
+          <span>{{ . }}</span>
+        </li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+
+    <div class="prose-ember md-viewer">
       {{ .Content }}
     </div>
 
-    {{ partial "author-box.html" . }}
-    {{ partial "share-section.html" . }}
-    {{ partial "related-posts.html" . }}
-    {{ partial "giscus.html" . }}
+    <div data-pagefind-ignore>
+      {{ if .Site.Params.features.author_box }}
+        {{ partial "author-box.html" . }}
+      {{ end }}
+      {{ partial "share-section.html" . }}
+      {{ if .Site.Params.features.related_posts }}
+        {{ partial "related-posts.html" . }}
+      {{ end }}
+      {{ partial "giscus.html" . }}
+    </div>
   </div>
 </article>
+</div>
 {{ end }}

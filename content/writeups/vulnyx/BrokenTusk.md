@@ -4,7 +4,7 @@ date: 2026-12-08T18:48:03+05:30
 description: "VulNyx BrokenTusk writeup covering LFI, PHP2Shell exploitation, binary analysis, credential recovery, SSH access, and APT repository poisoning for root privilege escalation."
 summary: "Exploited the `page` parameter in `vuln.php` for LFI, chained the PHP2Shell vulnerabilities to obtain a `www-data` shell, recovered `zer0arc4` credentials from the PassGoblin binary, and abused passwordless APT upgrade permissions with a malicious package to obtain root."
 platform: "vulnyx"
-difficulty: "medium"
+difficulty: "hard"
 os: "Linux"
 status: "active"
 featured: true

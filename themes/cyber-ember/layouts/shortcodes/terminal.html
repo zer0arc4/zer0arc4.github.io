@@ -1,9 +1,11 @@
 <div class="terminal-window my-6">
   <div class="terminal-header">
-    <span class="terminal-dot bg-red-500"></span>
-    <span class="terminal-dot bg-yellow-500"></span>
-    <span class="terminal-dot bg-green-500"></span>
-    <span class="ml-2 text-text-muted text-xs">terminal</span>
+    <div class="flex items-center gap-2">
+      <span class="terminal-dot bg-ember-danger" aria-hidden="true"></span>
+      <span class="terminal-dot bg-ember-secondary" aria-hidden="true"></span>
+      <span class="terminal-dot bg-green-500" aria-hidden="true"></span>
+      <span class="ml-1.5 text-text-muted text-xs">terminal</span>
+    </div>
   </div>
-  <pre class="terminal-body font-mono text-sm text-text-secondary whitespace-pre-wrap m-0"><code>{{ .Inner | htmlEscape | strings.TrimSpace }}</code></pre>
+  <pre class="terminal-body font-mono text-sm text-text-secondary whitespace-pre-wrap break-words m-0"><code>{{ .Inner | htmlEscape | strings.TrimSpace }}</code></pre>
 </div>

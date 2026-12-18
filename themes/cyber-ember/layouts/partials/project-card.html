@@ -1,22 +1,33 @@
 {{- $page := . -}}
-<article class="ember-card overflow-hidden group relative">
-    <a href="{{ $page.RelPermalink }}" class="block">
+<article class="ember-card overflow-hidden group relative flex flex-col h-full">
+  <a href="{{ $page.RelPermalink }}" class="flex flex-col h-full">
     {{ with $page.Params.featured_image }}
-    <div class="aspect-video overflow-hidden bg-ember-bg-secondary">
-      <img src="{{ . }}" alt="{{ $page.Title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width="400" height="225">
+    {{- $imgPath := . -}}
+    {{- $webp := replaceRE `\.(png|jpe?g)$` ".webp" $imgPath -}}
+    <div class="aspect-video overflow-hidden bg-ember-bg border-b border-ember-border">
+      {{ if and (ne $webp $imgPath) (fileExists (printf "static%s" $webp)) }}
+      <picture>
+        <source srcset="{{ $webp }}" type="image/webp">
+        <img src="{{ $imgPath }}" alt="{{ $page.Title }}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy" decoding="async" width="400" height="225">
+      </picture>
+      {{ else }}
+      <img src="{{ $imgPath }}" alt="{{ $page.Title }}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy" decoding="async" width="400" height="225">
+      {{ end }}
     </div>
     {{ end }}
-    <div class="p-5">
-      {{ with $page.Params.status }}
-      <div class="flex items-center gap-2 mb-3">
-        <span class="badge badge-platform">{{ . }}</span>
+    <div class="p-5 flex-1 flex flex-col justify-between">
+      <div>
+        {{ with $page.Params.status }}
+        <div class="flex items-center gap-2 mb-3">
+          <span class="badge badge-platform">{{ . }}</span>
+        </div>
+        {{ end }}
+        <h3 class="text-text-primary font-semibold text-base sm:text-lg group-hover:text-ember-primary transition-colors mb-2">{{ $page.Title }}</h3>
+        <p class="text-text-muted text-sm line-clamp-2 mb-4">{{ $page.Summary | default $page.Description | plainify | truncate 120 }}</p>
       </div>
-      {{ end }}
-      <h3 class="text-text-primary font-semibold group-hover:text-ember-primary transition-colors mb-2">{{ $page.Title }}</h3>
-      <p class="text-text-muted text-sm line-clamp-2 mb-3">{{ $page.Summary | default $page.Description | plainify | truncate 120 }}</p>
       {{ with $page.Params.technologies }}
-      <div class="flex flex-wrap gap-1.5">
-        {{ range first 4 . }}<span class="badge bg-ember-bg-secondary text-ember-soft text-xs">{{ . }}</span>{{ end }}
+      <div class="flex flex-wrap gap-1.5 pt-3 border-t border-ember-border-subtle">
+        {{ range first 4 . }}<span class="badge badge-neutral text-ember-soft">{{ . }}</span>{{ end }}
       </div>
       {{ end }}
     </div>

@@ -4,7 +4,7 @@ date: 2026-04-11
 description: "An educational client-server monitoring system demonstrating event capture, network communication, and centralized log collection."
 summary: "A cybersecurity research project exploring keyboard event monitoring, HTTP communication, and centralized logging using Python and Node.js."
 featured: true
-featured_image: "/images/projects/keystroke-logging-system.jpg"
+featured_image: "/images/projects/keystroke-logging-system.png"
 technologies: ["Python", "Node.js", "Express.js", "JavaScript"]
 github: "https://github.com/zer0arc4/Keystroke-Logging-System"
 status: "completed"
