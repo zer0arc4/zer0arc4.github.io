@@ -76,107 +76,81 @@
       </div>
     </aside>
 
-    <!-- Contact Form -->
+    <!-- Cybersecurity Contact Invitation -->
     <div class="lg:col-span-7" data-pagefind-ignore>
-      <div class="geo-frame p-5 sm:p-8">
-        <h2 class="font-mono text-xs uppercase tracking-widest text-ember-primary font-semibold mb-6">Send a Message</h2>
+      <div class="geo-frame p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-ember-border-subtle">
+          <h2 class="font-mono text-xs uppercase tracking-widest text-ember-primary font-semibold">Send a Message</h2>
+          <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-text-muted">
+            <span class="w-1.5 h-1.5 bg-ember-primary" aria-hidden="true"></span>
+            Open for Collaboration
+          </span>
+        </div>
 
-        <div id="contact-status" class="hidden" role="status" aria-live="polite"></div>
+        <div>
+          <h3 class="text-xl sm:text-2xl font-bold text-text-primary tracking-tight mb-3">
+            Connect on Offensive Security, CTFs &amp; Tooling.
+          </h3>          
+        </div>
 
-        <form
-          id="contact-form"
-          novalidate
-          data-endpoint="{{ .Site.Params.contact.form_endpoint | default "" }}"
-          data-fallback-email="{{ .Site.Params.social.email }}"
-          class="space-y-5"
-        >
-          <!-- Honeypot anti-spam field -->
-          <div class="hidden" aria-hidden="true">
-            <label for="contact-website">Website</label>
-            <input type="text" id="contact-website" name="_honey" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label for="contact-name" class="block font-mono text-xs uppercase tracking-wider text-text-secondary mb-2">
-                Name <span class="text-ember-primary" aria-hidden="true">*</span>
-              </label>
-              <input
-                type="text"
-                id="contact-name"
-                name="name"
-                required
-                autocomplete="name"
-                placeholder="Your name"
-                class="form-input"
-                aria-describedby="contact-name-error"
-              >
-              <p id="contact-name-error" class="hidden mt-1.5 text-xs font-mono text-red-400" role="alert"></p>
-            </div>
-
-            <div>
-              <label for="contact-email" class="block font-mono text-xs uppercase tracking-wider text-text-secondary mb-2">
-                Email <span class="text-ember-primary" aria-hidden="true">*</span>
-              </label>
-              <input
-                type="email"
-                id="contact-email"
-                name="email"
-                required
-                autocomplete="email"
-                placeholder="you@example.com"
-                class="form-input"
-                aria-describedby="contact-email-error"
-              >
-              <p id="contact-email-error" class="hidden mt-1.5 text-xs font-mono text-red-400" role="alert"></p>
-            </div>
-          </div>
-
-          <div>
-            <label for="contact-subject" class="block font-mono text-xs uppercase tracking-wider text-text-secondary mb-2">
-              Subject <span class="text-ember-primary" aria-hidden="true">*</span>
-            </label>
-            <input
-              type="text"
-              id="contact-subject"
-              name="subject"
-              required
-              placeholder="Opportunity, collaboration, or inquiry"
-              class="form-input"
-              aria-describedby="contact-subject-error"
-            >
-            <p id="contact-subject-error" class="hidden mt-1.5 text-xs font-mono text-red-400" role="alert"></p>
-          </div>
-
-          <div>
-            <label for="contact-message" class="block font-mono text-xs uppercase tracking-wider text-text-secondary mb-2">
-              Message <span class="text-ember-primary" aria-hidden="true">*</span>
-            </label>
-            <textarea
-              id="contact-message"
-              name="message"
-              rows="5"
-              required
-              placeholder="Write your message here (minimum 10 characters)..."
-              class="form-input resize-y"
-              aria-describedby="contact-message-error"
-            ></textarea>
-            <p id="contact-message-error" class="hidden mt-1.5 text-xs font-mono text-red-400" role="alert"></p>
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-            <p class="text-xs text-text-muted">
-              Protected against duplicate submissions. See <a href="{{ "/privacy-policy/" | relURL }}" class="text-ember-primary hover:underline">Privacy Policy</a>.
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="border border-ember-border-subtle bg-ember-bg p-4" style="border-radius: 2px;">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-ember-primary mb-1.5">01 // Internships &amp; Roles</div>
+            <p class="text-xs sm:text-sm text-text-secondary leading-relaxed">
+              Entry-level security analyst, penetration testing, and red team internship opportunities.
             </p>
-            <button type="submit" id="contact-submit" class="btn-primary shrink-0">
-              <svg data-submit-spinner class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-              </svg>
-              <span data-submit-label>Send Message</span>
-            </button>
           </div>
-        </form>
+          <div class="border border-ember-border-subtle bg-ember-bg p-4" style="border-radius: 2px;">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-ember-primary mb-1.5">02 // CTF &amp; Lab Teams</div>
+            <p class="text-xs sm:text-sm text-text-secondary leading-relaxed">
+              Teaming up for Hack The Box, TryHackMe, Vulnyx, and HackMyVM challenges and research.
+            </p>
+          </div>
+          <div class="border border-ember-border-subtle bg-ember-bg p-4" style="border-radius: 2px;">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-ember-primary mb-1.5">03 // Security Tooling</div>
+            <p class="text-xs sm:text-sm text-text-secondary leading-relaxed">
+              Collaborating on Python, Bash, and web security utilities, automation, and open-source builds.
+            </p>
+          </div>
+          <div class="border border-ember-border-subtle bg-ember-bg p-4" style="border-radius: 2px;">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-ember-primary mb-1.5">04 // Writeups &amp; Exchange</div>
+            <p class="text-xs sm:text-sm text-text-secondary leading-relaxed">
+              Methodology feedback, vulnerability walkthrough notes, and defensive remediation discussions.
+            </p>
+          </div>
+        </div>
+
+        <div class="border border-ember-border bg-[#080B13] p-4 font-mono text-xs leading-relaxed" style="border-radius: 2px;">
+          <div class="text-ember-primary mb-1">zer0arc4@portfolio:~$ cat contact-note.txt</div>
+          <p class="text-text-secondary">
+            Direct email and Discord reach me fastest. Include the topic, project, or team details in your first message so we can jump straight into the technical context.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-ember-border-subtle">
+          <a href="mailto:{{ .Site.Params.social.email }}?subject=Cybersecurity%20Inquiry" class="btn-primary">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14V5H5v14z"/>
+            </svg>
+            <span>Send Email</span>
+          </a>
+          {{ with .Site.Params.social.discord }}
+          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+            <span>Discord</span>
+          </a>
+          {{ end }}
+          {{ with .Site.Params.social.linkedin }}
+          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 114.127 0 2.065 2.065 0 01-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          {{ end }}
+        </div>
       </div>
     </div>
 

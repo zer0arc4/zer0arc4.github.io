@@ -27,32 +27,29 @@ commands:
 
   skills:
     output: |
-      [Operating Systems]
-        Linux       ████████░░ 75%    Windows ██████░░░░ 65%
-
-      [Networking]
-        TCP/IP      ███████░░░ 72%   Nmap ████████░░ 78%
-
-      [Programming]
-        Python      ████████░░ 75%   Bash ███████░░░ 70%
-
-      [Security Tools]
-        Burp Suite  ███████░░░ 70%   Metasploit ██████░░░░ 68%
-        Wireshark   ███████░░░ 72%   Caido      ██████░░░░ 65%
-
-      [Domains]
-        Web Security ███████░░░ 72%   API Security ███████░░░ 70%
-
+      ~/skills
+      ├── offensive/
+      │   ├── pentesting   : Nmap, Burp Suite, SQLmap, Metasploit
+      │   └── vuln-mgmt    : Nessus, Nikto, OWASP ZAP, NVD
+      ├── infrastructure/
+      │   ├── networking   : TCP/IP, OSI, DNS, HTTP/S, SSH, SSL/TLS
+      │   └── os           : Linux, Windows
+      ├── development/
+      │   ├── languages    : Python, Bash, C, Java, JavaScript
+      │   └── web          : HTML, CSS, Node.js, Express.js
+      └── platforms/
+          └── labs         : Hack The Box, TryHackMe, HackMyVM, VulNyx
+    
   projects:
     output: |
-      [1] Keystroke Logging System
-          -> /projects/keystroke-logging-system/
-
-      [2] Cryptographic Hash Generator
+      [1] Cryptographic Hash Generator
           -> /projects/cryptographic-hash-generator/
 
-      [3] Student Database System
-          -> /projects/student-database-system/
+      [3] Keystroke Logging System
+          -> /projects/keystroke-logging-system/
+    
+      [3] Personal Portfolio - zer0arc4.github.oi
+          -> /projects/personal-portfolio/
 
       [4] Future Security Tools
           -> /projects/future-security-tools/
