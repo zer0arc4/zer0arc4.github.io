@@ -3564,6 +3564,9 @@ video {
 .uppercase {
   text-transform: uppercase;
 }
+.lowercase {
+  text-transform: lowercase;
+}
 .leading-\[1\.1\] {
   line-height: 1.1;
 }

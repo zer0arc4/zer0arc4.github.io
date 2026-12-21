@@ -52,7 +52,6 @@ tagline = 'Documenting offensive security practice through CTF writeups, lab mac
 [seo]
   twitter_card = 'summary_large_image'
   og_image = '/images/og/default.svg'
-  google-site-verification = 'RYC8QM53N2_79m4HK0rHK9FF0eJKMdr1geOPCEjiLEw'
   google_site_verification = 'mfVDDGTzy77apV5OY-Qfb-7nYn0cilbezliN7ppYHOA'
   
 
