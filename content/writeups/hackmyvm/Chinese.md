@@ -17,7 +17,7 @@ draft: false
 
 ## Overview
 
-<img width="680" height="429" alt="Chinese" src="/images/writeups/hackmyvm/Chinese.png" />
+<img width="842" height="438" alt="Chinese" src="/images/writeups/hackmyvm/Chinese.png" />
 
 Chinese is a Linux machine on HackMyVM featuring an outdated Drupal CMS and a misconfigured root cron job. The initial foothold is obtained by exploiting Drupal 7.57 through CVE-2018-7600 (Drupalgeddon 2), resulting in remote command execution as `www-data`. Further enumeration reveals a root cron job executing the world-writable `/opt/task.sh` script. By modifying the script to enable the SUID bit on `/bin/bash`, a root shell can be obtained.
 

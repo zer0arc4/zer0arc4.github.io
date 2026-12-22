@@ -17,7 +17,7 @@ draft: false
 
 ## Overview
 
-<img width="680" height="429" alt="Chinese2" src="/images/writeups/hackmyvm/Chinese2.png" />
+<img width="842" height="438" alt="Chinese2" src="/images/writeups/hackmyvm/Chinese2.png" />
 
 Chinese2 is an easy Linux machine featuring a vulnerable WordPress installation with weak credentials and excessive administrator privileges. WordPress user enumeration reveals the account `123456`, whose weak password provides administrator access. Editing the Hello Dolly plugin leads to remote code execution and a reverse shell as `www-data`. A password hint reveals the local user's weak password, allowing access to user `a`, who has unrestricted sudo privileges and can escalate to root.
 

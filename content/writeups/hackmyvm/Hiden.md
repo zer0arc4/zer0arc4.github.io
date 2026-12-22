@@ -17,7 +17,7 @@ draft: false
 
 ## Overview
 
-<img width="680" height="429" alt="Hiden" src="/images/writeups/hackmyvm/Hiden.png" />
+<img width="842" height="438" alt="Hiden" src="/images/writeups/hackmyvm/Hiden.png" />
 
 Hiden is a Linux machine on HackMyVM that focuses on unauthenticated remote shell access and Linux kernel privilege escalation. The initial access is obtained by connecting to an exposed service on port `51820`, which provides command execution as the `hidden` user. After enumerating the system and identifying the kernel version, the `Copy Fail` vulnerability (`CVE-2026-31431`) is exploited to obtain root privileges.
 
