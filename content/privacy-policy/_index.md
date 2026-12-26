@@ -15,7 +15,7 @@ This Privacy Policy explains how **zer0arc4** (`zer0arc4.github.io`) handles inf
 When you submit a message through the [Contact](/contact/) page or email [iamzer0arc4@gmail.com](mailto:iamzer0arc4@gmail.com), you voluntarily provide your name, email address, subject, and message content.
 
 - This information is used solely to read and respond to your inquiry.
-- Contact form submissions are transmitted via the configured third-party form relay (`FormSubmit`) to deliver your message to the site owner's inbox.
+- Contact form submissions are transmitted via the configured third-party form relay (`Web3Forms`) to deliver your message to the site owner's inbox.
 - Your contact details are never sold, rented, or shared for advertising.
 
 ### 2. Privacy-Friendly Analytics

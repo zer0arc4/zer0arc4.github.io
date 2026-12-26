@@ -7,7 +7,9 @@
     const form = document.getElementById('contact-form');
     if (!form) return;
 
-    const endpoint = form.dataset.endpoint || '';
+    const endpoint = form.getAttribute('action') || '';
+    const accessKeyInput = form.querySelector('input[name="access_key"]');
+    const accessKey = accessKeyInput ? accessKeyInput.value.trim() : '';
     const fallbackEmail = form.dataset.fallbackEmail || '';
     const submitBtn = document.getElementById('contact-submit');
     const submitLabel = submitBtn ? submitBtn.querySelector('[data-submit-label]') : null;
@@ -79,9 +81,9 @@
         if (!field.el) return;
         const msg = field.validate(field.el.value);
         setFieldError(field, msg);
-        if (msg && !firstInvalid) {
-          firstInvalid = field.el;
+        if (msg) {
           valid = false;
+          if (!firstInvalid) firstInvalid = field.el;
         }
       });
       if (firstInvalid) firstInvalid.focus();
@@ -159,17 +161,16 @@
       e.preventDefault();
       if (isSubmitting) return;
 
-      if (honeypot && honeypot.value.trim() !== '') {
+      if (honeypot && honeypot.checked) {
         return;
       }
 
       if (!validateAll()) return;
 
       const payload = {
+        access_key: accessKey,
         name: fields.name.el.value.trim(),
         email: fields.email.el.value.trim(),
-        _replyto: fields.email.el.value.trim(),
-        _subject: `[zer0arc4.github.io] ${fields.subject.el.value.trim()}`,
         subject: fields.subject.el.value.trim(),
         message: fields.message.el.value.trim(),
       };
@@ -186,11 +187,11 @@
         return;
       }
 
-      if (!endpoint) {
+      if (!endpoint || !accessKey) {
         showStatus(
           'error',
           'Form Endpoint Not Configured',
-          'No submission endpoint is configured for this static site. Please send your message directly via email.',
+          'No submission endpoint or access key is configured for this static site. Please send your message directly via email.',
           true
         );
         return;
@@ -223,7 +224,7 @@
         }
 
         const isConfirmedSuccess =
-          response.ok && (data.success === true || data.success === 'true' || data.ok === true);
+          response.ok && (data.success === true || data.success === 'true');
 
         if (!isConfirmedSuccess) {
           const serverMessage =

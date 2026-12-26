@@ -18,9 +18,10 @@ tagline = 'Documenting offensive security practice through CTF writeups, lab mac
   discord_username = 'zer0arc4'
   email = 'iamzer0arc4@gmail.com'
 
-# Contact Form (FormSubmit AJAX endpoint; configurable to Formspree/Web3Forms)
+# Contact Form (Web3Forms)
 [contact]
-  form_endpoint = 'https://formsubmit.co/ajax/iamzer0arc4@gmail.com'
+  form_endpoint = 'https://api.web3forms.com/submit'
+  access_key = 'b44ee202-ddfa-4a7f-81fa-f944425f2e67'
 
 # Analytics - Plausible (privacy-friendly)
 [analytics]
